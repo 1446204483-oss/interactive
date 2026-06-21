@@ -1,0 +1,353 @@
+
+<h2 class="sr-only">Translation decision map interactive teaching tool with theory, examples, and quiz</h2>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{font-family:var(--font-sans);color:var(--color-text-primary);max-width:680px;padding:0.5rem 0}
+.pbar{display:flex;gap:4px;margin-bottom:1.5rem}
+.pdot{height:4px;flex:1;border-radius:2px;background:var(--color-border-tertiary);transition:background .3s}
+.pdot.on{background:var(--color-text-info)}
+.pdot.ok{background:var(--color-text-success)}
+.cd{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.zb{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500}
+.zb-g{background:#EAF3DE;color:#3B6D11}
+.zb-y{background:#FAEEDA;color:#854F0B}
+.zb-r{background:#FCEBEB;color:#A32D2D}
+@media(prefers-color-scheme:dark){
+.zb-g{background:#27500A;color:#C0DD97}
+.zb-y{background:#633806;color:#FAC775}
+.zb-r{background:#791F1F;color:#F7C1C1}
+}
+.zc{border-left:3px solid;border-radius:0;padding:1rem 1.25rem;margin-bottom:12px;background:var(--color-background-secondary)}
+.zc-g{border-left-color:#639922}
+.zc-y{border-left-color:#BA7517}
+.zc-r{border-left-color:#E24B4A}
+.zt{font-size:15px;font-weight:500;margin-bottom:6px}
+.zd{font-size:13px;color:var(--color-text-secondary);line-height:1.7}
+.db{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;margin:12px 0}
+.ds{font-size:14px;line-height:2}
+.ds .hl{padding:2px 6px;border-radius:4px;cursor:pointer;transition:all .2s;font-weight:500}
+.ds .hl:hover{filter:brightness(1.08)}
+.ds .hl.sel{outline:2px solid var(--color-text-info);outline-offset:2px}
+.hl-g{background:#EAF3DE;color:#3B6D11}
+.hl-y{background:#FAEEDA;color:#854F0B}
+.hl-r{background:#FCEBEB;color:#A32D2D}
+@media(prefers-color-scheme:dark){
+.hl-g{background:#27500A;color:#C0DD97}
+.hl-y{background:#27500A;color:#C0DD97}
+.hl-r{background:#791F1F;color:#F7C1C1}
+}
+.tip{font-size:13px;line-height:1.7;color:var(--color-text-secondary);padding:12px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);margin-top:10px}
+.tip-h{font-weight:500;font-size:13px;margin-bottom:4px}
+.tip-h.tg{color:#639922}
+.tip-h.ty{color:#BA7517}
+.tip-h.tr{color:#E24B4A}
+.qq{font-size:14px;font-weight:500;margin-bottom:14px;line-height:1.7}
+.qo{display:flex;flex-direction:column;gap:8px}
+.qb{padding:10px 14px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:13px;line-height:1.6;cursor:pointer;transition:all .2s;background:var(--color-background-primary);text-align:left;width:100%}
+.qb:hover:not(.lk){background:var(--color-background-secondary);border-color:var(--color-border-secondary)}
+.qb.yes{border-color:#639922;background:#EAF3DE;color:#3B6D11}
+.qb.no{border-color:#E24B4A;background:#FCEBEB;color:#A32D2D}
+@media(prefers-color-scheme:dark){
+.qb.yes{background:#27500A;color:#C0DD97;border-color:#639922}
+.qb.no{background:#791F1F;color:#F7C1C1;border-color:#E24B4A}
+}
+.qe{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin-top:12px;padding:12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem}
+.sbig{font-size:36px;font-weight:500;text-align:center;margin:1rem 0}
+.slab{font-size:14px;color:var(--color-text-secondary);text-align:center}
+.ri{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.ri:last-child{border-bottom:none}
+.ric{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.ric.rok{background:#EAF3DE;color:#3B6D11}
+.ric.rno{background:#FCEBEB;color:#A32D2D}
+@media(prefers-color-scheme:dark){
+.ric.rok{background:#27500A;color:#C0DD97}
+.ric.rno{background:#791F1F;color:#F7C1C1}
+}
+.sh{font-size:16px;font-weight:500;margin-bottom:6px}
+.ss{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:1rem}
+.en{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--color-background-info);color:var(--color-text-info);font-size:11px;font-weight:500;margin-right:6px}
+.qn{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:var(--color-background-secondary);color:var(--color-text-secondary);font-size:11px;font-weight:500;margin-right:6px}
+</style>
+
+<div class="app" id="root"></div>
+
+<script>
+(function(){
+
+var S = {page:0, cq:0, ans:[null,null,null,null,null]};
+var COR = [1,0,2,1,1];
+
+var QUIZ = [
+  {
+    q: '\u300C\u63A8\u52A8\u6784\u5EFA\u4EBA\u7C7B\u547D\u8FD0\u5171\u540C\u4F53\u300D\u4E2D\u7684\u300C\u4EBA\u7C7B\u547D\u8FD0\u5171\u540C\u4F53\u300D\u5C5E\u4E8E\u54EA\u4E2A\u51B3\u7B56\u533A\uFF1F',
+    o: [
+      '\u7EFF\u533A \u2014 AI\u53EF\u72EC\u7ACB\u5904\u7406',
+      '\u9EC4\u533A \u2014 \u4EBA\u673A\u534F\u540C',
+      '\u7EA2\u533A \u2014 \u4EBA\u5DE5\u4E3B\u5BFC'
+    ],
+    e: '\u8FD9\u662F\u653F\u6CBB\u672F\u8BED\uFF0C\u6709\u6807\u51C6\u8BD1\u6CD5\uFF0C\u4F46AI\u53EF\u80FD\u5728\u7528\u8BCD\u4E0A\u4E0D\u7A33\u5B9A\uFF0C\u9700\u8981\u4EBA\u5DE5\u6838\u67E5\u672F\u8BED\u4E00\u81F4\u6027\u3002'
+  },
+  {
+    q: '\u300C\u6301\u4E45\u548C\u5E73\u3001\u666E\u904D\u5B89\u5168\u3001\u5171\u540C\u7E41\u8363\u300D\u5C5E\u4E8E\u54EA\u4E2A\u51B3\u7B56\u533A\uFF1F',
+    o: [
+      '\u7EFF\u533A \u2014 AI\u53EF\u72EC\u7ACB\u5904\u7406',
+      '\u9EC4\u533A \u2014 \u4EBA\u673A\u534F\u540C',
+      '\u7EA2\u533A \u2014 \u4EBA\u5DE5\u4E3B\u5BFC'
+    ],
+    e: '\u7A0B\u5F0F\u5316\u5916\u4EA4\u5957\u8BED\uFF0C\u6709\u73B0\u6210\u6807\u51C6\u8BD1\u6CD5\uFF0CAI\u57FA\u672C\u80FD\u6B63\u786E\u5904\u7406\u3002'
+  },
+  {
+    q: '\u300C\u540C\u821F\u5171\u6D4E\u300D\u5C5E\u4E8E\u54EA\u4E2A\u51B3\u7B56\u533A\uFF1F',
+    o: [
+      '\u7EFF\u533A \u2014 AI\u53EF\u72EC\u7ACB\u5904\u7406',
+      '\u9EC4\u533A \u2014 \u4EBA\u673A\u534F\u540C',
+      '\u7EA2\u533A \u2014 \u4EBA\u5DE5\u4E3B\u5BFC'
+    ],
+    e: '\u6210\u8BED\u5178\u6545\uFF0CAI\u53EF\u80FD\u76F4\u8BD1\uFF0C\u4E27\u5931\u5916\u4EA4\u6587\u4F53\u5E84\u91CD\u611F\u3002\u9700\u4EBA\u5DE5\u610F\u8BD1\u3002'
+  },
+  {
+    q: '\u4EE5\u4E0B\u54EA\u53E5\u8BDD\u6700\u51C6\u786E\u5730\u63CF\u8FF0\u4E86\u300C\u7EA2\u533A\u300D\u96BE\u7684\u539F\u56E0\uFF1F',
+    o: [
+      '\u56E0\u4E3A\u4FC4\u8BED\u8868\u8FBE\u592A\u590D\u6742\uFF0CAI\u751F\u6210\u7684\u8BED\u6CD5\u6709\u9519\u8BEF',
+      '\u56E0\u4E3AAI\u8BFB\u4E0D\u900F\u4E2D\u6587\u539F\u6587\u7684\u6DF1\u5C42\u6587\u5316\u542B\u4E49\uFF0C\u76EE\u6807\u8BED\u7FFB\u8BD1\u65E0\u4ECE\u8C08\u8D77',
+      '\u56E0\u4E3A\u8FD9\u7C7B\u5185\u5BB9\u6CA1\u6709\u6807\u51C6\u7B54\u6848\uFF0C\u6240\u4EE5AI\u4E0D\u77E5\u9053\u9009\u54EA\u4E2A'
+    ],
+    e: '\u7EA2\u533A\u4E4B\u6240\u4EE5\u7EA2\uFF0C\u6838\u5FC3\u5728\u4E8E\u6E90\u8BED\u7406\u89E3\u7684\u6DF1\u5EA6\uFF0C\u800C\u4E0D\u4EC5\u4EC5\u662F\u76EE\u6807\u8BED\u7684\u96BE\u5EA6\u3002'
+  },
+  {
+    q: '\u4F5C\u4E3A\u7FFB\u8BD1\u51B3\u7B56\u5730\u56FE\u7684\u4F7F\u7528\u8005\uFF0C\u4F60\u7684\u89D2\u8272\u5B9A\u4F4D\u662F\u4EC0\u4E48\uFF1F',
+    o: [
+      'AI\u7FFB\u8BD1\u7684\u7EA0\u9519\u5458 \u2014 \u627E\u51FAAI\u7684\u9519\u8BEF\u5E76\u4FEE\u6B63',
+      '\u7FFB\u8BD1\u9879\u76EE\u7684\u51B3\u7B56\u6307\u6325\u5B98 \u2014 \u5224\u65AD\u54EA\u4E9B\u4EA4\u7ED9AI\u3001\u54EA\u4E9B\u81EA\u5DF1\u4E3B\u5BFC',
+      'AI\u7FFB\u8BD1\u7684\u4F7F\u7528\u8005 \u2014 \u7528AI\u63D0\u9AD8\u7FFB\u8BD1\u901F\u5EA6'
+    ],
+    e: '\u4F60\u4E0D\u662F\u7ED9AI\u6253\u8865\u4E01\u7684\u6821\u5BF9\u5458\uFF0C\u800C\u662F\u6574\u4E2A\u7FFB\u8BD1\u9879\u76EE\u7684\u603B\u6307\u6325\u2014\u2014\u51B3\u5B9A\u4EC0\u4E48\u4EA4\u7ED9AI\u3001\u4EC0\u4E48\u81EA\u5DF1\u4E0A\u3002'
+  }
+];
+
+function el(tag, attrs, children) {
+  var e = document.createElement(tag);
+  if(attrs) for(var k in attrs) {
+    if(k==='onclick') e.onclick=attrs[k];
+    else if(k==='cls') e.className=attrs[k];
+    else if(k==='html') e.innerHTML=attrs[k];
+    else if(k==='stl') e.style.cssText=attrs[k];
+    else e.setAttribute(k,attrs[k]);
+  }
+  if(children) children.forEach(function(c){
+    if(typeof c==='string') e.appendChild(document.createTextNode(c));
+    else if(c) e.appendChild(c);
+  });
+  return e;
+}
+
+function render(){
+  var root = document.getElementById('root');
+  root.innerHTML = '';
+
+  var pbar = el('div',{cls:'pbar'});
+  for(var i=0;i<7;i++){
+    var dc = 'pdot';
+    if(i<S.page) dc+=' ok';
+    if(i===S.page) dc+=' on';
+    pbar.appendChild(el('div',{cls:dc}));
+  }
+  root.appendChild(pbar);
+
+  var box = el('div');
+  var nav = el('div',{cls:'nav'});
+
+  if(S.page===0) pageIntro(box,nav);
+  else if(S.page===1) pageZones(box,nav);
+  else if(S.page>=2 && S.page<=4) pageDemo(box,nav,S.page-2);
+  else if(S.page===5) pageQuiz(box,nav);
+  else pageResult(box,nav);
+
+  root.appendChild(box);
+  root.appendChild(nav);
+}
+
+function pageIntro(box,nav){
+  box.innerHTML =
+    '<div class="cd" style="text-align:center;padding:2rem 1.5rem">' +
+    '<i class="ti ti-radar" style="font-size:36px;color:var(--color-text-info);margin-bottom:12px;display:block" aria-hidden="true"></i>' +
+    '<div class="sh" style="font-size:18px;margin-bottom:8px">\u7FFB\u8BD1\u6307\u6325\u5B98\u4F5C\u6218\u5BA4</div>' +
+    '<div class="ss" style="margin-bottom:1.5rem">\u5728\u4EBA\u673A\u534F\u540C\u65F6\u4EE3\uFF0C\u7FFB\u8BD1\u5DE5\u4F5C\u4E0D\u518D\u662F\u300C\u4E00\u4E2A\u4EBA\u4ECE\u5934\u8BD1\u5230\u5C3E\u300D\u3002<br>\u4F60\u7684\u65B0\u8EAB\u4EFD\uFF1A\u7FFB\u8BD1\u9879\u76EE\u7684\u51B3\u7B56\u6307\u6325\u5B98\u3002</div>' +
+    '<div style="text-align:left;line-height:1.9;font-size:14px;color:var(--color-text-secondary)">' +
+    '\u60F3\u8C61\u4F60\u662F\u4E00\u4F4D\u6218\u573A\u6307\u6325\u5B98\uFF0C\u9762\u524D\u6709\u4E09\u79CD\u4EFB\u52A1\uFF1A<br><br>' +
+    '<span style="color:#639922;font-weight:500">\u25CF \u5E38\u89C4\u5DE1\u903B</span> \u2014 \u653E\u5FC3\u4EA4\u7ED9\u65E0\u4EBA\u673A\uFF08AI\uFF09\u81EA\u52A8\u5B8C\u6210<br><br>' +
+    '<span style="color:#BA7517;font-weight:500">\u25CF \u96F7\u8FBE\u5F15\u5BFC</span> \u2014 \u4F60\u5728\u6307\u6325\u5BA4\u7528\u96F7\u8FBE\u5F15\u5BFC\u98DE\u884C\u5458\uFF0C\u4EBA\u673A\u914D\u5408<br><br>' +
+    '<span style="color:#E24B4A;font-weight:500">\u25CF \u4EB2\u81EA\u4E0A\u9635</span> \u2014 AI\u538B\u6839\u300C\u770B\u4E0D\u61C2\u300D\u6218\u573A\uFF0C\u5FC5\u987B\u4F60\u81EA\u5DF1\u5F00\u8DEF<br><br>' +
+    '\u63A5\u4E0B\u6765\uFF0C\u6211\u4EEC\u7528\u300C\u7FFB\u8BD1\u51B3\u7B56\u5730\u56FE\u300D\u5B66\u4F1A\u5206\u8FA8\u8FD9\u4E09\u79CD\u4EFB\u52A1\u3002' +
+    '</div></div>';
+  nav.innerHTML = '<span></span><button onclick="GO(1)">\u5F00\u59CB\u63A2\u7D22 <i class="ti ti-arrow-right" aria-hidden="true"></i></button>';
+}
+
+function pageZones(box,nav){
+  box.innerHTML =
+    '<div class="sh"><i class="ti ti-map-2" style="font-size:18px;vertical-align:-3px;margin-right:6px;color:var(--color-text-info)" aria-hidden="true"></i>\u4E09\u8272\u51B3\u7B56\u533A\u603B\u89C8</div>' +
+    '<div class="ss">\u6BCF\u6BB5\u5F85\u8BD1\u6587\u672C\uFF0C\u90FD\u53EF\u4EE5\u6309\u300CAI\u80FD\u4E0D\u80FD\u641E\u5B9A\u300D\u5212\u5165\u4EE5\u4E0B\u4E09\u4E2A\u533A\uFF1A</div>' +
+
+    '<div class="zc zc-g">' +
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="zb zb-g"><i class="ti ti-circle-check" aria-hidden="true"></i> \u7EFF\u533A</span><span style="font-size:13px;color:var(--color-text-secondary)">AI\u53EF\u72EC\u7ACB\u5904\u7406</span></div>' +
+    '<div class="zd">\u7A0B\u5F0F\u5316\u5916\u4EA4\u5957\u8BED\uFF0C\u5982\u300C\u6301\u4E45\u548C\u5E73\u300D\u300C\u666E\u904D\u5B89\u5168\u300D\u300C\u5F00\u653E\u5305\u5BB9\u300D\u3002\u6709\u56FA\u5B9A\u6807\u51C6\u8BD1\u6CD5\uFF0CAI\u67E5\u5F97\u5230\u3001\u8BD1\u5F97\u5BF9\u3002<br><span style="font-weight:500">\u7C7B\u6BD4</span>\uFF1AGPS\u5BFC\u822A\u8D70\u9AD8\u901F\u2014\u2014\u8DEF\u7EBF\u56FA\u5B9A\uFF0C\u8DDF\u7740\u8D70\u5C31\u884C\u3002</div></div>' +
+
+    '<div class="zc zc-y">' +
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="zb zb-y"><i class="ti ti-alert-triangle" aria-hidden="true"></i> \u9EC4\u533A</span><span style="font-size:13px;color:var(--color-text-secondary)">\u4EBA\u673A\u534F\u540C</span></div>' +
+    '<div class="zd">\u653F\u6CBB\u672F\u8BED\u548C\u89C4\u8303\u8868\u8FBE\uFF0C\u5982\u300C\u4EBA\u7C7B\u547D\u8FD0\u5171\u540C\u4F53\u300D\u300C\u65B0\u578B\u56FD\u9645\u5173\u7CFB\u300D\u3002AI\u80FD\u7ED9\u51FA\u5927\u81F4\u8BD1\u6CD5\uFF0C\u4F46\u672F\u8BED\u4E00\u81F4\u6027\u53EF\u80FD\u4E0D\u7A33\u5B9A\uFF0C\u9700\u4EBA\u5DE5\u6838\u67E5\u3002<br><span style="font-weight:500">\u7C7B\u6BD4</span>\uFF1AGPS\u5BFC\u822A\u8D70\u5C71\u8DEF\u2014\u2014\u5927\u65B9\u5411\u5BF9\uFF0C\u4F46\u62D0\u5F2F\u5904\u4F60\u5F97\u81EA\u5DF1\u5224\u65AD\u3002</div></div>' +
+
+    '<div class="zc zc-r">' +
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="zb zb-r"><i class="ti ti-alert-octagon" aria-hidden="true"></i> \u7EA2\u533A</span><span style="font-size:13px;color:var(--color-text-secondary)">\u4EBA\u5DE5\u4E3B\u5BFC</span></div>' +
+    '<div class="zd">\u6D89\u53CA\u6587\u5316\u610F\u8C61\u3001\u6210\u8BED\u5178\u6545\u6216\u6DF1\u5C42\u6E90\u8BED\u7406\u89E3\uFF0C\u5982\u300C\u540C\u821F\u5171\u6D4E\u300D\u300C\u4E0E\u53E4\u4E3A\u65B0\u300D\u3002<br><span style="font-weight:500">\u7EA2\u533A\u4E4B\u6240\u4EE5\u7EA2\uFF0C\u4E0D\u662F\u56E0\u4E3A\u4FC4\u8BED\u96BE\u5199\uFF0C\u800C\u662FAI\u8BFB\u4E0D\u900F\u4E2D\u6587\u539F\u6587\u7684\u6DF1\u5C42\u542B\u4E49\u3002</span><br><span style="font-weight:500">\u7C7B\u6BD4</span>\uFF1AGPS\u538B\u6839\u4E0D\u77E5\u9053\u8FD9\u6761\u8DEF\u5B58\u5728\u2014\u2014\u4F60\u5F97\u81EA\u5DF1\u5F00\u8DEF\u3002</div></div>';
+
+  nav.innerHTML = '<button onclick="GO(0)"><i class="ti ti-arrow-left" aria-hidden="true"></i> \u8FD4\u56DE</button><button onclick="GO(2)">\u770B\u793A\u4F8B <i class="ti ti-arrow-right" aria-hidden="true"></i></button>';
+}
+
+function pageDemo(box,nav,idx){
+  var titles = ['\u5916\u4EA4\u6F14\u8BB2\u7247\u6BB5','\u542B\u6210\u8BED\u7684\u5916\u4EA4\u8868\u8FF0','\u6587\u5316\u610F\u8C61\u5BC6\u96C6\u6BB5\u843D'];
+
+  var sources = [
+    '\u6211\u4EEC\u5E94\u8BE5\u63A8\u52A8\u6784\u5EFA<span class="hl hl-y" data-i="0">\u4EBA\u7C7B\u547D\u8FD0\u5171\u540C\u4F53</span>\uFF0C\u5B9E\u73B0<span class="hl hl-g" data-i="1">\u6301\u4E45\u548C\u5E73</span>\u3001<span class="hl hl-g" data-i="2">\u666E\u904D\u5B89\u5168</span>\u3001<span class="hl hl-g" data-i="3">\u5171\u540C\u7E41\u8363</span>\u3002',
+
+    '\u9762\u5BF9\u6311\u6218\uFF0C\u5404\u56FD\u5E94<span class="hl hl-r" data-i="0">\u540C\u821F\u5171\u6D4E</span>\uFF0C\u643A\u624B\u6784\u5EFA<span class="hl hl-y" data-i="1">\u65B0\u578B\u56FD\u9645\u5173\u7CFB</span>\uFF0C\u5B9E\u73B0<span class="hl hl-g" data-i="2">\u5F00\u653E\u5305\u5BB9</span>\u7684\u4E16\u754C\u3002',
+
+    '\u4E2D\u534E\u6587\u660E\u5386\u6765\u5021\u5BFC<span class="hl hl-r" data-i="0">\u4E0E\u53E4\u4E3A\u65B0</span>\uFF0C\u575A\u6301<span class="hl hl-r" data-i="1">\u548C\u800C\u4E0D\u540C</span>\uFF0C\u8FFD\u6C42<span class="hl hl-g" data-i="2">\u5408\u4F5C\u5171\u8D62</span>\u7684\u7406\u5FF5\u3002'
+  ];
+
+  var tips = [
+    [
+      {z:'y',l:'\u9EC4\u533A \u2014 \u4EBA\u673A\u534F\u540C',t:'\u300C\u4EBA\u7C7B\u547D\u8FD0\u5171\u540C\u4F53\u300D\u662F\u6838\u5FC3\u653F\u6CBB\u672F\u8BED\u3002AI\u53EF\u80FD\u5728\u7528\u8BCD\u4E0A\u4E0D\u7A33\u5B9A\uFF0C\u4F60\u9700\u8981\u6838\u67E5\u672F\u8BED\u8868\uFF0C\u786E\u8BA4\u4E00\u81F4\u6027\u3002'},
+      {z:'g',l:'\u7EFF\u533A \u2014 AI\u53EF\u72EC\u7ACB\u5904\u7406',t:'\u300C\u6301\u4E45\u548C\u5E73\u300D\u662F\u6807\u51C6\u5916\u4EA4\u5957\u8BED\uFF0CAI\u51E0\u4E4E\u4E0D\u4F1A\u51FA\u9519\u3002'},
+      {z:'g',l:'\u7EFF\u533A \u2014 AI\u53EF\u72EC\u7ACB\u5904\u7406',t:'\u300C\u666E\u904D\u5B89\u5168\u300D\u540C\u6837\u662F\u56FA\u5B9A\u642D\u914D\u3002'},
+      {z:'g',l:'\u7EFF\u533A \u2014 AI\u53EF\u72EC\u7ACB\u5904\u7406',t:'\u300C\u5171\u540C\u7E41\u8363\u300D\u5957\u8BED\u65E0\u60AC\u5FF5\u3002'}
+    ],
+    [
+      {z:'r',l:'\u7EA2\u533A \u2014 \u4EBA\u5DE5\u4E3B\u5BFC',t:'\u300C\u540C\u821F\u5171\u6D4E\u300D\u662F\u6210\u8BED\u3002AI\u53EF\u80FD\u76F4\u8BD1\u4E3A\u300C\u5750\u5728\u540C\u4E00\u6761\u8239\u4E0A\u300D\uFF0C\u542C\u8D77\u6765\u50CF\u7AE5\u8BDD\u6545\u4E8B\uFF0C\u5B8C\u5168\u4E27\u5931\u5916\u4EA4\u5E84\u91CD\u611F\u3002\u4F60\u9700\u8981\u610F\u8BD1\u4E3A\u300C\u5728\u5171\u540C\u4E8B\u4E1A\u4E2D\u4E92\u76F8\u5E2E\u52A9\u300D\u3002'},
+      {z:'y',l:'\u9EC4\u533A \u2014 \u4EBA\u673A\u534F\u540C',t:'\u300C\u65B0\u578B\u56FD\u9645\u5173\u7CFB\u300D\u662F\u653F\u6CBB\u672F\u8BED\u3002AI\u5927\u81F4\u77E5\u9053\u8BD1\u6CD5\uFF0C\u4F46\u9700\u6838\u67E5\u662F\u5426\u4E0E\u672C\u6587\u5176\u4ED6\u5730\u65B9\u672F\u8BED\u7EDF\u4E00\u3002'},
+      {z:'g',l:'\u7EFF\u533A \u2014 AI\u53EF\u72EC\u7ACB\u5904\u7406',t:'\u300C\u5F00\u653E\u5305\u5BB9\u300D\u662F\u6807\u51C6\u8868\u8FBE\uFF0CAI\u80FD\u6B63\u786E\u5904\u7406\u3002'}
+    ],
+    [
+      {z:'r',l:'\u7EA2\u533A \u2014 \u4EBA\u5DE5\u4E3B\u5BFC',t:'\u300C\u4E0E\u53E4\u4E3A\u65B0\u300D\u51FA\u81EA\u4E66\u6CD5\u7406\u8BBA\uFF0C\u610F\u601D\u662F\u4ECE\u4F20\u7EDF\u4E2D\u6C72\u53D6\u7075\u611F\u3001\u521B\u9020\u65B0\u4E8B\u7269\u3002AI\u51E0\u4E4E\u4E00\u5B9A\u4F1A\u786C\u8BD1\u6216\u8DF3\u8FC7\u3002\u4F60\u9700\u8981\u6DF1\u5165\u7406\u89E3\u6E90\u8BED\u542B\u4E49\u540E\u624D\u80FD\u627E\u5230\u6070\u5F53\u7684\u8BD1\u6CD5\u3002'},
+      {z:'r',l:'\u7EA2\u533A \u2014 \u4EBA\u5DE5\u4E3B\u5BFC',t:'\u300C\u548C\u800C\u4E0D\u540C\u300D\u51FA\u81EA\u300A\u8BBA\u8BED\u300B\uFF0C\u8868\u8FBE\u4FDD\u6301\u5DEE\u5F02\u6027\u524D\u63D0\u4E0B\u7684\u548C\u8C10\u5171\u5904\u3002AI\u7684\u8BD1\u6CD5\u662F\u5426\u51C6\u786E\u4F20\u8FBE\u4E86\u5112\u5BB6\u539F\u610F\uFF0C\u9700\u8981\u4F60\u6765\u5224\u65AD\u3002'},
+      {z:'g',l:'\u7EFF\u533A \u2014 AI\u53EF\u72EC\u7ACB\u5904\u7406',t:'\u300C\u5408\u4F5C\u5171\u8D62\u300D\u662F\u5E38\u89C1\u5916\u4EA4\u5957\u8BED\uFF0CAI\u80FD\u51C6\u786E\u5904\u7406\u3002'}
+    ]
+  ];
+
+  box.innerHTML =
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">' +
+    '<span class="en">' + (idx+1) + '</span>' +
+    '<span class="sh" style="margin:0">' + titles[idx] + '</span></div>' +
+    '<div class="ss">\u70B9\u51FB\u9AD8\u4EAE\u8BCD\u8BED\uFF0C\u67E5\u770B\u5B83\u5C5E\u4E8E\u54EA\u4E2A\u51B3\u7B56\u533A\u4EE5\u53CA\u539F\u56E0</div>' +
+    '<div class="db"><div class="ds" id="dsrc">' + sources[idx] + '</div><div id="dtip"></div></div>';
+
+  setTimeout(function(){
+    var spans = document.querySelectorAll('#dsrc .hl');
+    spans.forEach(function(sp){
+      sp.addEventListener('click', function(){
+        spans.forEach(function(x){x.classList.remove('sel')});
+        sp.classList.add('sel');
+        var ti = parseInt(sp.getAttribute('data-i'));
+        var info = tips[idx][ti];
+        var hcls = info.z==='g'?'tg':info.z==='y'?'ty':'tr';
+        document.getElementById('dtip').innerHTML =
+          '<div class="tip"><div class="tip-h '+hcls+'">' + info.l + '</div>' + info.t + '</div>';
+      });
+    });
+  }, 50);
+
+  var prev = S.page > 2 ? S.page - 1 : 1;
+  var nextL = S.page < 4 ? ('\u793A\u4F8B ' + (idx+2)) : '\u8FDB\u5165\u6D4B\u8BD5';
+  nav.innerHTML =
+    '<button onclick="GO(' + prev + ')"><i class="ti ti-arrow-left" aria-hidden="true"></i> \u8FD4\u56DE</button>' +
+    '<button onclick="GO(' + (S.page+1) + ')">' + nextL + ' <i class="ti ti-arrow-right" aria-hidden="true"></i></button>';
+}
+
+function pageQuiz(box,nav){
+  var q = QUIZ[S.cq];
+  var nums = '';
+  for(var i=0;i<5;i++){
+    var st = '';
+    if(i===S.cq) st='background:var(--color-background-info);color:var(--color-text-info)';
+    else if(S.ans[i]!==null){
+      st = S.ans[i]===COR[i] ? 'background:#EAF3DE;color:#3B6D11' : 'background:#FCEBEB;color:#A32D2D';
+    }
+    nums += '<span class="qn" style="'+st+'">'+(i+1)+'</span>';
+  }
+
+  var opts = '';
+  var letters = ['A','B','C'];
+  for(var j=0;j<q.o.length;j++){
+    var c = 'qb';
+    var dis = '';
+    if(S.ans[S.cq]!==null){
+      c += ' lk';
+      dis = ' disabled';
+      if(j===COR[S.cq]) c += ' yes';
+      else if(j===S.ans[S.cq] && j!==COR[S.cq]) c += ' no';
+    }
+    opts += '<button class="'+c+'" onclick="PICK('+j+')"'+dis+'>' + letters[j] + '. ' + q.o[j] + '</button>';
+  }
+
+  var expHtml = '';
+  if(S.ans[S.cq]!==null){
+    expHtml = '<div class="qe">' + q.e + '</div>';
+  }
+
+  box.innerHTML =
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">' +
+    '<div style="display:flex;align-items:center;gap:4px">' + nums + '</div>' +
+    '<span style="font-size:12px;color:var(--color-text-secondary)">' + (S.cq+1) + ' / 5</span></div>' +
+    '<div class="cd"><div class="qq">' + q.q + '</div>' +
+    '<div class="qo">' + opts + '</div>' + expHtml + '</div>';
+
+  var leftBtn, rightBtn = '<span></span>';
+  if(S.cq > 0) leftBtn = '<button onclick="PQ()"><i class="ti ti-arrow-left" aria-hidden="true"></i> \u4E0A\u4E00\u9898</button>';
+  else leftBtn = '<button onclick="GO(4)"><i class="ti ti-arrow-left" aria-hidden="true"></i> \u8FD4\u56DE\u793A\u4F8B</button>';
+
+  if(S.cq===4 && S.ans[S.cq]!==null) rightBtn = '<button onclick="GO(6)">\u67E5\u770B\u6218\u62A5 <i class="ti ti-arrow-right" aria-hidden="true"></i></button>';
+  else if(S.cq<4 && S.ans[S.cq]!==null) rightBtn = '<button onclick="NQ()">\u4E0B\u4E00\u9898 <i class="ti ti-arrow-right" aria-hidden="true"></i></button>';
+
+  nav.innerHTML = leftBtn + rightBtn;
+}
+
+function pageResult(box,nav){
+  var sc = 0;
+  for(var i=0;i<5;i++) if(S.ans[i]===COR[i]) sc++;
+  var pass = sc >= 4;
+  var icon = pass ? 'ti-trophy' : 'ti-refresh';
+  var color = pass ? 'var(--color-text-success)' : 'var(--color-text-warning)';
+  var msg = pass ? '\u901A\u5173\u6210\u529F\uFF01\u4F60\u5DF2\u5177\u5907\u6307\u6325\u5B98\u7684\u57FA\u672C\u5224\u65AD\u529B\u3002' : '\u8FD8\u5DEE\u4E00\u70B9\uFF0C\u518D\u56DE\u987E\u4E00\u4E0B\u4E09\u533A\u7684\u533A\u522B\u5427\u3002';
+
+  var items = '';
+  var letters = ['A','B','C'];
+  for(var i=0;i<5;i++){
+    var ok = S.ans[i]===COR[i];
+    var icn = ok ? 'ti-check' : 'ti-x';
+    var cls = ok ? 'rok' : 'rno';
+    var extra = '';
+    if(!ok) extra = '<div style="font-size:12px;color:var(--color-text-secondary);margin-top:2px">\u6B63\u786E\u7B54\u6848\uFF1A' + letters[COR[i]] + '</div>';
+    items += '<div class="ri"><div class="ric '+cls+'"><i class="ti '+icn+'" aria-hidden="true"></i></div><div style="flex:1;min-width:0"><div style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">\u7B2C'+(i+1)+'\u9898</div>'+extra+'</div></div>';
+  }
+
+  box.innerHTML =
+    '<div class="cd" style="text-align:center;padding:2rem">' +
+    '<i class="ti '+icon+'" style="font-size:32px;color:'+color+';display:block;margin-bottom:8px" aria-hidden="true"></i>' +
+    '<div class="sbig">' + sc + ' / 5</div>' +
+    '<div class="slab">' + msg + '</div></div>' +
+    '<div class="cd"><div style="font-size:14px;font-weight:500;margin-bottom:10px">\u9010\u9898\u56DE\u987E</div>' + items + '</div>';
+
+  nav.innerHTML = '<button onclick="RST()"><i class="ti ti-arrow-left" aria-hidden="true"></i> \u91CD\u65B0\u5F00\u59CB</button><span></span>';
+}
+
+window.GO = function(p){ S.page=p; render(); };
+window.PICK = function(i){ S.ans[S.cq]=i; render(); };
+window.NQ = function(){ S.cq=Math.min(4,S.cq+1); render(); };
+window.PQ = function(){ S.cq=Math.max(0,S.cq-1); render(); };
+window.RST = function(){ S={page:0,cq:0,ans:[null,null,null,null,null]}; render(); };
+
+render();
+
+})();
+</script>
